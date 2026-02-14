@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(to bottom right, #2b0000, #8b0000);
+    overflow: hidden;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom right, #3a0000, #b30000);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+input {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    margin: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background-color: #ff1a1a;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(255,0,0,0.7);
+}
+
+/* CARD */
+.card {
+    width: 340px;
+    min-height: 220px;
+    background: #b30000;
+    margin: 100px auto;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    cursor: pointer;
+    transition: all 1s ease;
+    display: none;
+    overflow: hidden;
+    position: relative;
+}
+
+.card.closed {
+    height: 220px;
+    display: block;
+}
+
+.card.open {
+    height: 550px;
+    background: white;
+    color: #5a0000;
+}
+
+.card-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: white;
+    padding: 70px 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d4d; }
+    to { text-shadow: 0 0 25px #ff0000; }
+}
+
+.card.open .card-title {
+    display: none;
+}
+
+.card-content {
+    opacity: 0;
+    padding: 30px;
+    transition: opacity 1.5s ease;
+}
+
+.card.open .card-content {
+    opacity: 1;
+}
+
+.card-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    color: rgba(255, 0, 0, 0.5);
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ROSE PETALS */
+.petal {
+    position: fixed;
+    top: -10px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* ANIME SPARKLE EFFECT */
+.sparkle {
+    position: fixed;
+    font-size: 18px;
+    animation: sparkle 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sparkle {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+    <h2>Enter Password 🤍</h2>
+    <input type="password" id="password">
+    <button onclick="checkPassword()">Open My Heart ❤️</button>
+</div>
+
+<div id="musicContainer" style="display:none;">
+<iframe id="music"
+width="0"
+height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+</div>
+
+<div class="card closed" id="valentineCard">
+    <div class="card-title">
+        Click to Open 💌
+    </div>
+
+    <div class="card-content">
+        <h1>Happy Valentine’s Day ❤️</h1>
+        <p>
+Dear Love,
+
+Happy Valentine’s Day 🤍
+
+From the very beginning, when we first met, I felt that we connected really well, and that truly means a lot to me.
+
+I sincerely hope that in the future we get to meet soon and create many beautiful memories together.
+
+I am genuinely grateful to have you in my life. Whenever I am upset or angry, just talking to you somehow calms me down.
+
+You are very special to me.
+
+I love you… in a way beyond words.
+
+With love,<br>
+Harshini 🤍
+        </p>
+    </div>
+</div>
+
+<script>
+
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+
+    if(pass.toLowerCase() === "iloveyou") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("valentineCard").style.display = "block";
+        document.getElementById("musicContainer").style.display = "block";
+
+        document.getElementById("music").src =
+        "https://www.youtube.com/embed/XsmEg1RtMhg?autoplay=1&loop=1&playlist=XsmEg1RtMhg";
+    } else {
+        alert("Wrong password 🤍");
+    }
+}
+
+document.getElementById("valentineCard").addEventListener("click", function() {
+    this.classList.toggle("open");
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 4 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 500);
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = Math.random() * 5 + 5 + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 10000);
+}
+setInterval(createPetal, 800);
+
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 3000);
+}
+setInterval(createSparkle, 700);
+
+</script>
+
+</body>
+</html>
